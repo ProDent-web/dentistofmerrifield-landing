@@ -795,13 +795,11 @@
    CONFIG — EDIT THESE VALUES BEFORE LAUNCH
    ============================================================ */
 var CONFIG = {
-  // Where the lead form POSTs. Paste a Formspree/Basin/Netlify-style
-  // endpoint URL, e.g. "https://formspree.io/f/abcdwxyz".
-  // IMPORTANT: set this BEFORE launching paid traffic. The empty-string
-  // fallback opens the visitor's email app (mailto:) — it is dev-only,
-  // silently loses leads on devices with no mail client, and never
-  // fires the form conversion.
-  FORM_ENDPOINT: "",
+  // Lead form endpoint (FormSubmit). Emails each submission to
+  // marketing@prodentadvisors.com with CC to info@merrifielddentist.com.
+  // NOTE: the first-ever submission triggers a one-time activation email
+  // to marketing@prodentadvisors.com — click the link in it once.
+  FORM_ENDPOINT: "https://formsubmit.co/ajax/marketing@prodentadvisors.com",
 
   // Google Ads conversion labels (from your conversion actions).
   // Leave empty to skip firing. Requires the gtag snippet in <head>.
@@ -863,7 +861,11 @@ document.addEventListener('click', function(e){
       phone: phone,
       service: document.getElementById('lf-service').value,
       preferred_time: document.getElementById('lf-time').value,
-      page: window.location.href
+      landing_page: window.location.href,
+      _subject: 'New Google Ads Lead — ' + name,
+      _cc: 'info@merrifielddentist.com',
+      _template: 'table',
+      _captcha: 'false'
     };
 
     function fireFormConversion(){
@@ -901,8 +903,8 @@ document.addEventListener('click', function(e){
         + 'Phone: ' + encodeURIComponent(data.phone) + '%0D%0A'
         + 'Service: ' + encodeURIComponent(data.service) + '%0D%0A'
         + 'Preferred time: ' + encodeURIComponent(data.preferred_time);
-      window.location.href = 'mailto:info@merrifielddentist.com?subject=' +
-        encodeURIComponent('Appointment Request — ' + data.name) + '&body=' + body;
+      window.location.href = 'mailto:info@merrifielddentist.com?cc=marketing@prodentadvisors.com&subject=' +
+        encodeURIComponent('Google Ads Lead — ' + data.name) + '&body=' + body;
       msg.innerHTML = 'If your email app opened, press send to finish your request. If nothing opened, please call us at <a href="tel:+17035607200">(703) 560-7200</a> — we\'d love to help.';
       msg.className = 'form-msg warn';
     }
