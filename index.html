@@ -732,7 +732,7 @@
         <summary>Do you take my insurance?
           <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </summary>
-        <div class="answer">Our friendly front-desk team will verify your insurance coverage before your visit so there are no surprises. Call <a class="js-call" href="tel:+17035607200">(703) 560-7200</a> with your plan details and we'll take care of the rest.</div>
+        <div class="answer">Very likely, yes. We accept most major PPO plans — including Delta Dental, Cigna, MetLife, Aetna, Guardian and UnitedHealthcare — as well as Virginia Medicaid (Cardinal Care Smiles, administered by DentaQuest). Our front desk verifies your coverage before your visit, so call <a class="js-call" href="tel:+17035607200">(703) 560-7200</a> with your plan details and we'll take care of the rest.</div>
       </details>
       <details>
         <summary>Can I come in before work, after work, or on a Saturday?
@@ -822,13 +822,13 @@ var CONFIG = {
 /* Footer year */
 document.getElementById('year').textContent = new Date().getFullYear();
 
-/* Fire Google Ads phone-click conversion on any tel: link */
-document.querySelectorAll('.js-call').forEach(function(el){
-  el.addEventListener('click', function(){
-    if(CONFIG.CONV_PHONE && typeof gtag === 'function'){
-      gtag('event','conversion',{send_to:CONFIG.CONV_PHONE});
-    }
-  });
+/* Fire Google Ads phone-click conversion on any tel: link (delegated,
+   so links injected later — e.g. in form messages — count too) */
+document.addEventListener('click', function(e){
+  var link = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+  if(link && CONFIG.CONV_PHONE && typeof gtag === 'function'){
+    gtag('event','conversion',{send_to:CONFIG.CONV_PHONE});
+  }
 });
 
 /* Lead form handling */
