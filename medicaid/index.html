@@ -1,25 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NLV4Q5MH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dentist That Takes Medicaid in Merrifield & Fairfax, VA | Merrifield Dentist</title>
 <meta name="description" content="Looking for a dentist that takes Virginia Medicaid? We welcome Cardinal Care, Cardinal Care Smiles & DentaQuest members. Open 7AM-7PM + Saturdays. Call (703) 560-7200.">
 <meta name="robots" content="noindex, nofollow"><!-- PPC landing page: keep out of organic index to avoid duplicate content with main site. Remove if you want it indexed. -->
-
-<!-- ============================================================
-     GOOGLE ADS CONVERSION TRACKING — PASTE YOUR TAG BELOW
-     1. Paste your Google tag (gtag.js) snippet here.
-     2. Set your conversion labels in the CONFIG block in the
-        <script> at the bottom of this file.
-     ============================================================ -->
-<!-- <script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXXX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'AW-XXXXXXXXXX');
-</script> -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -836,10 +828,11 @@ var CONFIG = {
   // to marketing@prodentadvisors.com — click the link in it once.
   FORM_ENDPOINT: "https://formsubmit.co/ajax/marketing@prodentadvisors.com",
 
-  // Google Ads conversion labels (from your conversion actions).
-  // Leave empty to skip firing. Requires the gtag snippet in <head>.
-  CONV_PHONE: "",   // e.g. "AW-XXXXXXXXXX/AbCdEfGhIj"
-  CONV_FORM:  ""    // e.g. "AW-XXXXXXXXXX/KlMnOpQrSt"
+  // Google Ads conversion labels. Keep BOTH empty: conversions are
+  // imported into Google Ads by CallRail, so firing gtag conversion
+  // events from the page would double count them.
+  CONV_PHONE: "",
+  CONV_FORM:  ""
 };
 
 /* Optional: personalize the H1 city from the ad's final URL.
