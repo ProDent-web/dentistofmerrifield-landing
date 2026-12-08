@@ -902,11 +902,9 @@
    CONFIG — EDIT THESE VALUES BEFORE LAUNCH
    ============================================================ */
 var CONFIG = {
-  // Lead form endpoint (FormSubmit). Emails each submission to
-  // marketing@prodentadvisors.com with CC to info@merrifielddentist.com.
-  // NOTE: the first-ever submission triggers a one-time activation email
-  // to marketing@prodentadvisors.com — click the link in it once.
-  FORM_ENDPOINT: "https://formsubmit.co/ajax/marketing@prodentadvisors.com",
+  // Lead form: submissions are captured by CallRail form tracking (loaded by
+  // swap.js at the bottom of this page). Who gets emailed about each
+  // submission is set in CallRail, not here.
 
   // Google Ads conversion labels. Keep BOTH empty: conversions are
   // imported into Google Ads by CallRail, so firing gtag conversion
@@ -938,84 +936,74 @@ document.addEventListener('click', function(e){
   }
 });
 
-/* Lead form handling */
+/* Lead form handling — the submission itself is sent by CallRail form
+   tracking, which listens on this form (click on the button, Enter key,
+   submit). This code validates first, so CallRail only ever sees complete
+   requests, and shows the visitor a message. */
 (function(){
   var form = document.getElementById('lead-form');
   var msg = document.getElementById('lf-msg');
   var btn = document.getElementById('lf-submit');
+  var CALL_US = 'Please call us at <a href="tel:+17035607200">(703) 560-7200</a>';
 
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    msg.className = 'form-msg';
-
-    // Honeypot: bots fill the hidden field — pretend success, send nothing.
-    if(document.getElementById('lf-company').value){
-      form.reset();
+  // Returns '' when the form is ready to send, otherwise why it is not.
+  function problem(){
+    if(document.getElementById('lf-company').value) return 'bot'; // honeypot
+    var name = document.getElementById('lf-name').value.trim();
+    var phone = document.getElementById('lf-phone').value;
+    return (!name || phone.replace(/\D/g,'').length < 10) ? 'invalid' : '';
+  }
+  function showProblem(why){
+    if(why === 'bot'){ // pretend success, send nothing
       msg.textContent = 'Thank you! We received your request.';
       msg.className = 'form-msg success';
-      return;
-    }
-
-    var name = document.getElementById('lf-name').value.trim();
-    var phone = document.getElementById('lf-phone').value.trim();
-    if(!name || phone.replace(/\D/g,'').length < 10){
+    } else {
       msg.textContent = 'Please enter your name and a valid 10-digit phone number.';
+      msg.className = 'form-msg error';
+    }
+  }
+
+  // Guards run in the capture phase, i.e. before CallRail's own listeners,
+  // and stop the event when the form is incomplete so nothing is captured.
+  document.addEventListener('click', function(e){
+    if(!(e.target && e.target.closest && e.target.closest('#lf-submit'))) return;
+    var why = problem();
+    if(why){ e.preventDefault(); e.stopPropagation(); showProblem(why); }
+  }, true);
+  document.addEventListener('keyup', function(e){
+    if(e.key === 'Enter' && form.contains(e.target) && problem()) e.stopPropagation();
+  }, true);
+  document.addEventListener('submit', function(e){
+    if(e.target !== form) return;
+    var why = problem();
+    if(why){ e.preventDefault(); e.stopPropagation(); showProblem(why); }
+  }, true);
+
+  // Only reached with a complete form.
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var attached = form.hasAttribute('cr-attached'); // set by CallRail once it is listening
+    try{
+      if(!attached){
+        // CallRail has not hooked the form; hand it over directly if we can.
+        if(!(window.CallTrk && typeof CallTrk.captureForm === 'function')) throw new Error('CallRail not loaded');
+        CallTrk.captureForm(form);
+      }
+    }catch(err){
+      // Nothing would be sent, so do not show a thank-you for a lost lead.
+      msg.innerHTML = "We couldn't send your request online. " + CALL_US + '.';
       msg.className = 'form-msg error';
       return;
     }
 
-    var data = {
-      name: name,
-      phone: phone,
-      service: document.getElementById('lf-service').value,
-      preferred_time: document.getElementById('lf-time').value,
-      landing_page: window.location.href,
-      _subject: 'New Google Ads Lead — ' + name,
-      _cc: 'info@merrifielddentist.com',
-      _template: 'table',
-      _captcha: 'false'
-    };
-
-    function fireFormConversion(){
-      if(CONFIG.CONV_FORM && typeof gtag === 'function'){
-        gtag('event','conversion',{send_to:CONFIG.CONV_FORM});
-      }
+    if(CONFIG.CONV_FORM && typeof gtag === 'function'){
+      gtag('event','conversion',{send_to:CONFIG.CONV_FORM});
     }
-
-    if(CONFIG.FORM_ENDPOINT){
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
-      fetch(CONFIG.FORM_ENDPOINT, {
-        method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body: JSON.stringify(data)
-      }).then(function(res){
-        if(!res.ok) throw new Error('Request failed');
-        fireFormConversion();
-        form.reset();
-        msg.textContent = "Thank you! We received your request and will call you back shortly.";
-        msg.className = 'form-msg success';
-      }).catch(function(){
-        msg.innerHTML = 'Something went wrong. Please call us at <a href="tel:+17035607200">(703) 560-7200</a>.';
-        msg.className = 'form-msg error';
-      }).finally(function(){
-        btn.disabled = false;
-        btn.textContent = 'Request My Appointment';
-      });
-    } else {
-      // Dev-only email fallback (no FORM_ENDPOINT configured): opens the
-      // visitor's mail app. Deliberately does NOT fire a conversion —
-      // there is no way to know the email was actually sent.
-      var body = 'New appointment request from the Google Ads landing page:%0D%0A%0D%0A'
-        + 'Name: ' + encodeURIComponent(data.name) + '%0D%0A'
-        + 'Phone: ' + encodeURIComponent(data.phone) + '%0D%0A'
-        + 'Service: ' + encodeURIComponent(data.service) + '%0D%0A'
-        + 'Preferred time: ' + encodeURIComponent(data.preferred_time);
-      window.location.href = 'mailto:info@merrifielddentist.com?cc=marketing@prodentadvisors.com&subject=' +
-        encodeURIComponent('Google Ads Lead — ' + data.name) + '&body=' + body;
-      msg.innerHTML = 'If your email app opened, press send to finish your request. If nothing opened, please call us at <a href="tel:+17035607200">(703) 560-7200</a> — we\'d love to help.';
-      msg.className = 'form-msg warn';
-    }
+    msg.textContent = 'Thank you! We received your request and will call you back shortly.';
+    msg.className = 'form-msg success';
+    btn.disabled = true;
+    // Clear the form only after CallRail has read the fields.
+    setTimeout(function(){ form.reset(); btn.disabled = false; }, 3000);
   });
 })();
 
