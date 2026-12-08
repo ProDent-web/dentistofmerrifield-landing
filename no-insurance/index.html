@@ -318,17 +318,18 @@
   .photo-intro.flip img{order:2}
 
   /* Doctors */
-  .doctors-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+  .doctors-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  @media (max-width:1024px){.doctors-grid{grid-template-columns:1fr;max-width:560px;margin:0 auto}}
   .doctor-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden}
   .doctor-card .doctor-photo{max-width:none;margin:0}
   .doctor-card .doctor-photo img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:center top;border-radius:0;box-shadow:none}
   .doctor-card .doctor-badge{left:16px;bottom:16px;transform:none}
-  .doctor-body{display:flex;flex-direction:column;flex:1;padding:26px 26px 28px}
+  .doctor-body{display:flex;flex-direction:column;flex:1;padding:24px 22px 26px}
   .doctor-body h3{font-size:1.3rem;font-weight:700;margin-bottom:4px}
   .doctor-body .credentials{font-family:'Lexend',sans-serif;font-weight:500;font-size:.95rem;color:var(--primary-dark);margin-bottom:14px}
   .doctor-body p{margin-bottom:12px}
   .doctor-body .doctor-highlights{margin:8px 0 22px}
-  .doctor-body .btn{margin-top:auto;align-self:flex-start}
+  .doctor-body .btn{margin-top:auto;align-self:stretch;padding:14px 16px;font-size:.98rem}
 
   /* Final CTA with photo */
   .final-cta .cta-split{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;text-align:left}
@@ -405,9 +406,10 @@
         <div class="hero-docs-photos">
           <img src="/assets/dr-sam-avatar.webp" alt="Dr. Sameer Atrash" width="52" height="52">
           <img src="/assets/dr-alhrashi-avatar.webp" alt="Dr. Fadi Alhrashi" width="52" height="52">
+          <img src="/assets/dr-mojarrad-avatar.webp" alt="Dr. Sara Mojarrad" width="52" height="52">
         </div>
         <div>
-          <strong>Dr. Sam &amp; Dr. Alhrashi</strong>
+          <strong>Dr. Sam, Dr. Alhrashi &amp; Dr. Mojarrad</strong>
           <span>Welcoming new patients of all ages</span>
         </div>
       </div>
@@ -643,7 +645,7 @@
     <div class="section-head reveal">
       <span class="eyebrow">Meet Your Dentists</span>
       <h2>The Doctors Who'll Take Care of You</h2>
-      <p>Two dentists, one friendly office — from routine checkups to advanced implant care.</p>
+      <p>Three dentists, one friendly office — from routine checkups to advanced implant care.</p>
     </div>
     <div class="doctors-grid">
       <article class="doctor-card reveal">
@@ -711,6 +713,38 @@
           <a class="btn btn-primary js-call" href="tel:+17035607200">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             Schedule with Dr. Alhrashi
+          </a>
+        </div>
+      </article>
+      <article class="doctor-card reveal">
+        <div class="doctor-photo">
+          <img src="/assets/dr-mojarrad-440.webp" alt="Dr. Sara Mojarrad, general dentist at Merrifield Dentist" width="440" height="440" loading="lazy" decoding="async">
+        </div>
+        <div class="doctor-body">
+          <h3>Dr. Sara Mojarrad, DDS</h3>
+          <p class="credentials">General Dentist &bull; Howard University College of Dentistry</p>
+          <p>Dr. Mojarrad is a comprehensive general dentist known for an educational, positive approach. She takes time to explain what she sees, why it matters, and which options fit your priorities — so you feel confident in your care.</p>
+          <ul class="doctor-highlights">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0C7CA6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Doctor of Dental Surgery, Howard University College of Dentistry
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0C7CA6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Advanced Education in General Dentistry residency, NYU Langone Dental Medicine
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0C7CA6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Preventive care, tooth-colored fillings, crowns &amp; bridges
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0C7CA6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Comfortable care for anxious patients
+            </li>
+          </ul>
+          <a class="btn btn-primary js-call" href="tel:+17035607200">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Schedule with Dr. Mojarrad
           </a>
         </div>
       </article>
